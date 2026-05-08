@@ -1,0 +1,506 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,
+body{
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#0d0d0d;
+    color:#f5f1e8;
+    font-family:'Poppins', sans-serif;
+}
+
+/* SECCIONES */
+
+.section-page{
+    width:100%;
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    padding:40px 6%;
+    position:absolute;
+    top:0;
+    left:0;
+    opacity:0;
+    pointer-events:none;
+    transform:translateY(40px);
+    transition:
+    opacity 1s ease,
+    transform 1s ease;
+}
+
+/* SECCIÓN ACTIVA */
+
+.section-page.active{
+    opacity:1;
+    pointer-events:auto;
+    transform:translateY(0);
+    z-index:10;
+}
+
+/* HERO */
+
+.hero{
+    background:
+    radial-gradient(circle at top,
+    rgba(212,175,55,0.18),
+    transparent 40%),
+    #0d0d0d;
+}
+
+.hero-content{
+    text-align:center;
+}
+
+/* FOTO PRINCIPAL */
+
+.hero-img{
+    width:460px;
+    height:460px;
+    max-width:90vw;
+    object-fit:cover;
+    border-radius:35px;
+    border:2px solid rgba(212,175,55,0.3);
+    box-shadow:
+    0 0 100px rgba(212,175,55,0.18),
+    0 20px 60px rgba(0,0,0,0.55);
+    margin-bottom:35px;
+    transition:0.5s;
+}
+
+.hero-img:hover{
+    transform:scale(1.02);
+}
+
+/* TITULOS */
+
+h1,h2{
+    font-family:'Playfair Display', serif;
+    text-align:center;
+    line-height:1.4;
+}
+
+.hero h1{
+    font-size:3rem;
+    max-width:800px;
+    margin-bottom:30px;
+}
+
+.section h2{
+    font-size:2.1rem;
+    max-width:900px;
+    margin-bottom:45px;
+}
+
+/* GALERÍAS */
+
+.gallery{
+    width:100%;
+    max-width:1250px;
+    display:grid;
+    grid-template-columns:
+    repeat(3,1fr);
+    gap:22px;
+}
+
+.gallery img{
+    width:100%;
+    aspect-ratio: 4 / 5;
+    object-fit:cover;
+    image-rendering:auto;
+    border-radius:22px;
+    transition:0.5s;
+    box-shadow:
+    0 15px 40px rgba(0,0,0,0.45);
+}
+
+.gallery img:hover{
+    transform:
+    translateY(-6px)
+    scale(1.02);
+}
+
+/* GALERÍA FINAL */
+
+.final-gallery{
+    grid-template-columns:
+    repeat(4,1fr);
+}
+
+/* BOTONES */
+
+.continue-btn,
+.top-btn{
+    margin-top:35px;
+    padding:14px 34px;
+    border:none;
+    border-radius:50px;
+    background:#d4af37;
+    color:#111;
+    font-size:1rem;
+    font-weight:500;
+    cursor:pointer;
+    transition:0.4s;
+}
+
+.continue-btn:hover,
+.top-btn:hover{
+    transform:scale(1.05);
+    box-shadow:
+    0 0 30px rgba(212,175,55,0.4);
+}
+
+/* ========================= */
+/* BOTÓN MÚSICA PREMIUM */
+/* ========================= */
+
+.music-btn{
+    position:fixed;
+    top:20px;
+    right:20px;
+    width:65px;
+    height:65px;
+    border:none;
+    border-radius:50%;
+    background:
+    rgba(255,255,255,0.06);
+    backdrop-filter:blur(10px);
+    cursor:pointer;
+    z-index:9999;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    box-shadow:
+    0 0 20px rgba(212,175,55,0.12);
+}
+
+/* ICONO */
+
+.music-icon{
+    color:white;
+    font-size:1.4rem;
+    z-index:2;
+    animation:
+    musicRotate 8s linear infinite;
+    animation-play-state:paused;
+}
+
+/* ARO */
+
+.music-ring{
+    position:absolute;
+    width:100%;
+    height:100%;
+    border-radius:50%;
+    border:2px solid
+    rgba(212,175,55,0.15);
+    border-top:
+    2px solid #d4af37;
+    animation:
+    musicRotate 4s linear infinite;
+    animation-play-state:paused;
+}
+
+/* CUANDO REPRODUCE */
+
+.music-btn.playing .music-icon,
+.music-btn.playing .music-ring{
+    animation-play-state:running;
+}
+
+/* ANIMACIÓN */
+
+@keyframes musicRotate{
+    from{
+        transform:rotate(0deg);
+    }
+    to{
+        transform:rotate(360deg);
+    }
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+    .hero h1{
+        font-size:2rem;
+    }
+    .section h2{
+        font-size:1.5rem;
+        margin-bottom:30px;
+    }
+    .hero-img{
+
+        width:320px;
+        height:320px;
+    }
+
+    /* GALERÍAS MOBILE */
+
+    .gallery{
+        grid-template-columns:
+        repeat(1,1fr);
+        gap:16px;
+    }
+    .gallery img{
+        height:210px;
+    }
+
+    /* ÚLTIMA SECCIÓN */
+
+    .final-gallery{
+        grid-template-columns:
+        repeat(2,1fr);
+    }
+
+    .final-gallery img{
+        height:150px;
+    }
+
+    .continue-btn,
+    .top-btn{
+        margin-top:22px;
+        padding:12px 28px;
+    }
+}
+
+/* ========================= */
+/* FONDO PARTÍCULAS */
+/* ========================= */
+
+#particles-js{
+    position:fixed;
+    width:100%;
+    height:100%;
+    top:0;
+    left:0;
+    z-index:0;
+    pointer-events:none;
+}
+
+/* ========================= */
+/* GLOW DEL CURSOR */
+/* ========================= */
+
+.cursor-glow{
+    position:fixed;
+    width:300px;
+    height:300px;
+    background:
+    radial-gradient(circle,
+    rgba(212,175,55,0.12) 0%,
+    transparent 70%);
+    border-radius:50%;
+    pointer-events:none;
+    transform:
+    translate(-50%,-50%);
+    z-index:1;
+    transition:
+    transform 0.08s linear;
+}
+
+/* ========================= */
+/* SECCIONES ENCIMA */
+/* ========================= */
+
+.section-page{
+    z-index:2;
+}
+
+/* ========================= */
+/* EFECTO PREMIUM IMÁGENES */
+/* ========================= */
+
+.gallery img,
+.hero-img{
+    position:relative;
+    overflow:hidden;
+}
+
+/* BRILLO */
+
+.gallery img::after,
+.hero-img::after{
+    content:'';
+}
+
+/* HOVER MÁS PREMIUM */
+
+.gallery img:hover,
+.hero-img:hover{
+    box-shadow:
+    0 0 40px rgba(212,175,55,0.18),
+    0 20px 60px rgba(0,0,0,0.6);
+}
+
+/* ========================= */
+/* TRANSICIÓN CINEMÁTICA */
+/* ========================= */
+
+.section-page{
+    transition:
+    opacity 1.2s ease,
+    transform 1.2s ease;
+}
+
+/* ========================= */
+/* ANIMACIÓN SUAVE TEXTO */
+/* ========================= */
+
+h1,
+h2{
+    animation:
+    textFade 2s ease;
+}
+
+@keyframes textFade{
+    from{
+        opacity:0;
+        transform:translateY(25px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* ========================= */
+/* TRANSICIÓN CINEMÁTICA */
+/* ========================= */
+
+.section-page{
+    opacity:0;
+    transform:
+    scale(1.03)
+    translateY(30px);
+    filter:blur(10px);
+    transition:
+    opacity 1.2s ease,
+    transform 1.2s ease,
+    filter 1.2s ease;
+}
+
+/* ========================= */
+/* SECCIÓN ACTIVA */
+/* ========================= */
+
+.section-page.active{
+    opacity:1;
+    transform:
+    scale(1)
+    translateY(0);
+    filter:blur(0px);
+}
+
+/* ========================= */
+/* APARICIÓN PROGRESIVA */
+/* ========================= */
+
+.section-page h1,
+.section-page h2{
+    opacity:0;
+    transform:translateY(30px);
+    animation:
+    revealText 1.4s ease forwards;
+    animation-delay:0.3s;
+}
+
+.gallery img{
+    opacity:0;
+    transform:translateY(40px);
+    animation:
+    revealImage 1.4s ease forwards;
+}
+
+/* DELAYS */
+
+.gallery img:nth-child(1){
+    animation-delay:0.4s;
+}
+.gallery img:nth-child(2){
+    animation-delay:0.7s;
+}
+.gallery img:nth-child(3){
+    animation-delay:1s;
+}
+.gallery img:nth-child(4){
+    animation-delay:1.3s;
+}
+
+/* BOTONES */
+
+.continue-btn,
+.top-btn{
+    opacity:0;
+    animation:
+    revealButton 1.4s ease forwards;
+    animation-delay:1.2s;
+}
+
+/* ========================= */
+/* KEYFRAMES */
+/* ========================= */
+
+@keyframes revealText{
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@keyframes revealImage{
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@keyframes revealButton{
+    to{
+        opacity:1;
+    }
+}
+
+/* ========================= */
+/* FONDO RESPIRANDO */
+/* ========================= */
+
+body::before{
+    content:'';
+    position:fixed;
+    width:120%;
+    height:120%;
+    top:-10%;
+    left:-10%;
+    background:
+    radial-gradient(circle,
+    rgba(212,175,55,0.05),
+    transparent 60%);
+    animation:
+    ambientMove 8s ease-in-out infinite;
+    z-index:0;
+    pointer-events:none;
+}
+
+@keyframes ambientMove{
+    0%{
+        transform:translate(0,0);
+    }
+    50%{
+        transform:translate(2%,2%);
+    }
+    100%{
+        transform:translate(0,0);
+    }
+}
